@@ -1,0 +1,34 @@
+experiment_name: chase_classical
+table_category: main
+dataset: CHASE_DB1
+train_dataset: none
+test_dataset: CHASE_DB1
+raw_data_dir: data/raw/CHASE_DB1
+processed_data_dir: data/processed/CHASE_DB1
+summary_csv: data/processed/CHASE_DB1/dataset_summary.csv
+train_split: train
+val_split: val
+test_split: test
+input_size: 512
+input_mode: rgb
+batch_size: 1
+epochs: 0
+learning_rate: 0.0
+optimizer: none
+loss: none
+model: classical
+in_channels: 3
+base_channels: 0
+augmentation:
+  enabled: false
+seed: 2026
+device: cpu
+output_dir: outputs
+threshold_strategy: fixed_0.5
+use_fov_mask: true
+mixed_precision: false
+early_stopping_patience: 0
+classical:
+  enhancement: frangi
+  remove_small_objects: 32
+

@@ -1,0 +1,38 @@
+experiment_name: drive_unet
+table_category: main
+dataset: DRIVE
+train_dataset: DRIVE
+test_dataset: DRIVE
+raw_data_dir: data/raw/DRIVE
+processed_data_dir: data/processed/DRIVE
+summary_csv: data/processed/DRIVE/dataset_summary.csv
+train_split: train
+val_split: val
+test_split: test
+input_size: 512
+input_mode: green_clahe
+batch_size: 4
+epochs: 100
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adamw
+loss: bce_dice
+model: unet
+in_channels: 1
+out_channels: 1
+base_channels: 32
+augmentation:
+  enabled: true
+  horizontal_flip: true
+  vertical_flip: true
+  rotate90: true
+  brightness_contrast: true
+  gaussian_noise: true
+seed: 2026
+device: auto
+output_dir: outputs
+threshold_strategy: val_best_dice
+use_fov_mask: true
+mixed_precision: true
+early_stopping_patience: 20
+

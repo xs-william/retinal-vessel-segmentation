@@ -1,0 +1,35 @@
+experiment_name: chase_unet_ablation_no_aug
+table_category: ablation
+ablation_type: augmentation
+ablation_setting: no_augmentation
+dataset: CHASE_DB1
+train_dataset: CHASE_DB1
+test_dataset: CHASE_DB1
+raw_data_dir: data/raw/CHASE_DB1
+processed_data_dir: data/processed/CHASE_DB1
+summary_csv: data/processed/CHASE_DB1/dataset_summary.csv
+train_split: train
+val_split: val
+test_split: test
+input_size: 512
+input_mode: green_clahe
+batch_size: 2
+epochs: 100
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adamw
+loss: bce_dice
+model: unet
+in_channels: 1
+out_channels: 1
+base_channels: 32
+augmentation:
+  enabled: false
+seed: 2026
+device: auto
+output_dir: outputs
+threshold_strategy: val_best_dice
+use_fov_mask: true
+mixed_precision: true
+early_stopping_patience: 20
+

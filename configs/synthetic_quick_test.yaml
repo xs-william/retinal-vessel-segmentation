@@ -1,0 +1,39 @@
+experiment_name: synthetic_quick_test
+table_category: quick_test
+dataset: synthetic
+train_dataset: synthetic
+test_dataset: synthetic
+raw_data_dir: data/processed/synthetic_quicktest
+processed_data_dir: data/processed/synthetic_quicktest
+summary_csv: data/processed/synthetic_quicktest/dataset_summary.csv
+train_split: train
+val_split: val
+test_split: test
+input_size: 128
+input_mode: green_clahe
+batch_size: 2
+epochs: 1
+learning_rate: 0.001
+weight_decay: 0.0
+optimizer: adam
+loss: bce_dice
+model: unet
+in_channels: 1
+out_channels: 1
+base_channels: 8
+augmentation:
+  enabled: true
+  horizontal_flip: true
+  vertical_flip: true
+  rotate90: true
+  brightness_contrast: false
+  gaussian_noise: false
+seed: 2026
+device: auto
+output_dir: outputs
+threshold_strategy: fixed_0.5
+use_fov_mask: true
+mixed_precision: false
+early_stopping_patience: 3
+synthetic: true
+

@@ -1,0 +1,25 @@
+# Environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Data and generated artifacts
+data/raw/
+data/processed/
+outputs/
+report/figures/*.png
+report/tables/*.csv
+
+# Model artifacts
+*.pth
+*.pt
+*.ckpt
+
+# Local files
+.env
+.venv/
+venv/
+

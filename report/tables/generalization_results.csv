@@ -1,0 +1,2 @@
+experiment,train_dataset,test_dataset,method,dice,iou,sensitivity,specificity,auc,aupr,threshold_strategy
+cross_drive_to_chase,DRIVE,CHASE_DB1,unet,0.7205343744383585,0.5635727169133135,0.8052164559117259,0.9572682619656157,0.9628683835784252,0.7779187398701974,source_val_best_dice

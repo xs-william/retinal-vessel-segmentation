@@ -1,0 +1,23 @@
+name: retinal-vessel
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - numpy
+  - pandas
+  - opencv
+  - pillow
+  - scikit-image
+  - scikit-learn
+  - matplotlib
+  - pyyaml
+  - tqdm
+  - pytest
+  - pip:
+      - opencv-python
+      - kagglehub

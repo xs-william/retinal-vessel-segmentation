@@ -1,0 +1,2 @@
+dice,iou,sensitivity,recall,specificity,accuracy,precision,auc,aupr,tp,fp,tn,fn,experiment,dataset,train_dataset,test_dataset,split,method,input_mode,loss,threshold,threshold_strategy,table_category,ablation_type,ablation_setting,checkpoint,synthetic
+0.022193588824646483,0.011258149475361277,0.01129816877550353,0.01129816877550353,0.9997057056285596,0.9090445816262489,0.7843006317802034,0.861372534664237,0.45784132097925745,181.25,47.375,162794.125,16255.0,chase_classical,CHASE_DB1,none,CHASE_DB1,test,classical,rgb,none,0.5,fixed_0.5,main,,,,False
