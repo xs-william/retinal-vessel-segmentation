@@ -1,5 +1,9 @@
 # 基于 U-Net 及其轻量改进的眼底血管分割实验研究
 
+## 说明
+
+本项目由我单独完成。
+
 ## 摘要
 
 本文围绕眼底血管分割任务，基于 DRIVE 与 CHASE_DB1 两个公开眼底图像数据集，构建了一套可复现的 PyTorch 实验流程。整体流程覆盖真实数据下载与核验、数据预处理、传统图像处理 baseline、标准 U-Net、轻量 Attention U-Net、消融实验、增强版 full-resolution U-Net、跨数据集泛化评估以及自动化图表生成。所有训练、阈值选择和 early stopping 均只使用训练集与验证集，测试集仅用于最终评估。
@@ -33,7 +37,8 @@ CHASE_DB1 共处理 28 张图像。按照固定协议，前 20 张用于 train/v
 
 预处理流程包括读取 RGB 图像、二值化血管 mask 和 FOV mask、可选 green channel 输入、green channel + CLAHE 输入、按配置 resize、训练期同步几何增强。mask 与 FOV mask 的 resize 使用 nearest interpolation，避免标签插值产生非二值值。数据检查输出见 [DRIVE 数据检查表](tables/DRIVE_dataset_check.csv) 和 [CHASE_DB1 数据检查表](tables/CHASE_DB1_dataset_check.csv)。
 
-![数据集标注核验样例](figures/dataset_examples.png)
+<center><img src="figures/dataset_examples.png" width="70%"></center>
+
 
 ## 3. 方法
 
@@ -114,8 +119,6 @@ Attention U-Net 在 decoder 的 skip connection 上加入轻量 attention gate�
 
 CHASE_DB1 测试集整体定性结果见图 6。该图包含原图、ground truth、预测结果和误差图。误差图用于区分正确预测、假阳性和假阴性区域，便于观察模型失败模式。
 
-![图 6 CHASE_DB1 测试集定性可视化](figures/qualitative_chase_db1.png)
-
 从可视化结果和指标看，模型对主干血管和中等粗细血管识别较稳定，但在以下场景仍容易出错：
 
 1. 低对比度细血管容易出现断裂，主要表现为假阴性。
@@ -137,11 +140,9 @@ Full-resolution U-Net v2 是当前最强配置。相比 512 分辨率模型，v2
 
 后续若获得包含 vessel ground truth 的 DRIVE official test 标注，可直接使用当前数据准备和评估脚本补充 DRIVE 定量测试结果。同时，可进一步探索多尺度训练、test-time augmentation、轻量后处理、更多随机种子重复实验和更强的跨域适应方法。
 
-## 11. 个人贡献说明
+<center><img src="figures/qualitative_chase_db1.png" width="80%"></center>
 
-本任务完成了数据下载与核验、数据预处理脚本、PyTorch Dataset、同步数据增强、U-Net 与 Attention U-Net 模型、loss 与 metrics、训练和评估流程、传统 baseline、消融实验、跨数据集评估、图表生成和 Markdown 文档整理。工作量不仅体现在模型训练本身，也体现在对 DRIVE test 标注缺失问题的核验、对 FOV 内指标计算的支持、对 validation 阈值选择的严格隔离、对 full-resolution 输入的增强实验，以及对预测图、误差图、ROC/PR 曲线和汇总表格的自动化生成。所有实验结果均由脚本真实运行产生，测试集未用于训练、early stopping、阈值选择或超参数选择。
-
-## 12. 参考文献
+## 11. 参考文献
 
 完整 BibTeX 条目见 [references.bib](references.bib)。本文主要参考：
 
@@ -152,7 +153,7 @@ Full-resolution U-Net v2 是当前最强配置。相比 512 分辨率模型，v2
 5. Oktay O. et al. Attention U-Net: Learning Where to Look for the Pancreas. MIDL, 2018.
 6. Li L. et al. IterNet: Retinal Image Segmentation Utilizing Structural Redundancy in Vessel Networks. WACV, 2020.
 
-## 13. 附录：代码运行方式
+## 12. 附录：代码运行方式
 
 环境准备：
 
